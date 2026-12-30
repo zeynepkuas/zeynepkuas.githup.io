@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEKO AHMET İnşaat Malzemeleri | Kurumsal Portal</title>
+    <style>
+        :root {
+            --gov-navy: #0B1F3A;
+            --gov-navy-2: #132F54;
+            --gov-gold: #C26D1F;
+            --gov-gold-hover: #9E5514;
+            --paper: #FFFFFF;
+            --bg: #F1F4F8;
+            --ink: #111827;
+            --muted: #4B5563;
+            --line: #D1D5DB;
+            --danger: #B91C1C;
+            --ok: #15803D;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, button, input, textarea, select, label, small, span, a { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+        h1, h2, h3, .brand-serif { font-family: Georgia, 'Times New Roman', serif; }
+        html, body { height: 100%; background: var(--gov-navy); color: #fff; overflow: hidden; }
+
+        .official-bar {
+            position: fixed; top: 0; left: 0; right: 0; height: 30px;
+            background: #061224; color: #CBD5E1; font-size: 12px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            z-index: 400; border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .official-bar strong { color: #FDBA74; }
+
+        .site-header {
+            position: fixed; top: 30px; left: 0; right: 0; height: 66px;
+            background: var(--gov-navy); border-bottom: 3px solid var(--gov-gold);
+            z-index: 400; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 22px; gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .seal {
+            width: 40px; height: 40px; border-radius: 50%; border: 2px solid #E5B97C;
+            background: var(--gov-navy-2); color: #FDE68A; display: grid; place-items: center;
+            font-weight: 800; font-size: 13px; flex-shrink: 0;
+        }
+        .brand-title { font-size: 17px; font-weight: 700; color: #fff; }
+        .brand-sub { font-size: 11px; color: #CBD5E1; text-transform: uppercase; letter-spacing: 1px; }
+
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .h-btn {
+            padding: 8px 13px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28);
+            background: rgba(255,255,255,0.08); color: #fff; font-size: 13px; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .h-btn:hover { background: rgba(255,255,255,0.18); }
+        .h-btn.active-nav { background: #fff; color: var(--gov-navy); border-color: #fff; }
+        .h-btn.gold { background: var(--gov-gold); border-color: var(--gov-gold); color: #fff; }
+        .h-btn.gold:hover { background: var(--gov-gold-hover); }
+        .cart-badge { background: #fff; color: var(--gov-navy); font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+
+        #page-home { position: fixed; inset: 96px 0 0 0; z-index: 10; }
+        .hero-video-stage { position: absolute; inset: 0; pointer-events: none; background: #061224; }
+        .hero-video-stage video, .hero-video-stage canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-video-stage canvas { display: none; }
+        .hero-scrim {
+            position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(105deg, rgba(6,18,36,0.92) 0%, rgba(11,31,58,0.78) 56%, rgba(6,18,36,0.42) 100%);
+        }
+        .hero-layout { position: relative; z-index: 2; height: 100%; overflow-y: auto; padding: 36px 28px; display: flex; align-items: flex-end; }
+        .hero-main-box {
+            max-width: 720px; border-left: 4px solid var(--gov-gold);
+            background: rgba(6, 18, 36, 0.78); padding: 22px 24px; border-radius: 0 4px 4px 0;
+        }
+        .hero-kicker {
+            display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+            color: #FDBA74; text-transform: uppercase; background: rgba(194,109,31,0.22);
+            border: 1px solid rgba(253,186,116,0.35); padding: 5px 10px; border-radius: 3px; margin-bottom: 12px;
+        }
+        .hero-main-box h1 { font-size: 38px; line-height: 1.15; margin-bottom: 12px; }
+        .hero-main-box p { font-size: 15px; color: #E2E8F0; line-height: 1.65; margin-bottom: 20px; }
+        .hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .page-view {
+            display: none; position: fixed; inset: 96px 0 0 0;
+            background: var(--bg); color: var(--ink); z-index: 250;
+            overflow-y: auto; padding: 28px 24px 56px;
+        }
+        .page-view.active { display: block; }
+        .page-container { max-width: 1080px; margin: 0 auto; }
+        .page-top-bar {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--gov-gold);
+            padding: 16px 20px; border-radius: 4px; margin-bottom: 20px;
+        }
+        .page-top-bar small { display: block; font-size: 11px; font-weight: 800; color: var(--gov-gold); text-transform: uppercase; letter-spacing: 1px; }
+        .page-top-bar h2 { color: var(--gov-navy); font-size: 24px; margin-top: 2px; }
+
+        .back-btn { padding: 9px 14px; border-radius: 4px; border: 1px solid var(--gov-navy); background: #fff; color: var(--gov-navy); font-size: 13px; font-weight: 700; cursor: pointer; }
+        .back-btn:hover { background: var(--gov-navy); color: #fff; }
+
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .f-btn { padding: 8px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; border-radius: 4px; cursor: pointer; }
+        .f-btn.active { background: var(--gov-navy); color: #fff; border-color: var(--gov-navy); }
+
+        .products-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .item-row { display: grid; grid-template-columns: 116px 1fr; gap: 14px; border: 1px solid var(--line); border-radius: 4px; padding: 12px; background: #fff; }
+        .item-row img { width: 116px; height: 116px; object-fit: cover; border-radius: 3px; }
+        .item-cat { font-size: 10px; font-weight: 800; color: var(--gov-gold); text-transform: uppercase; }
+        .item-link { display: inline-block; font-size: 16px; font-weight: 700; color: var(--gov-navy); text-decoration: none; margin: 3px 0; cursor: pointer; }
+        .item-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+        .item-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+        .price { font-size: 16px; font-weight: 800; color: var(--ink); }
+        .price small { font-size: 11px; color: var(--muted); }
+        .card-actions { display: flex; gap: 6px; }
+        .link-btn { padding: 7px 11px; border-radius: 4px; border: 1px solid var(--gov-navy); background: #fff; color: var(--gov-navy); font-size: 12px; font-weight: 700; cursor: pointer; }
+        .add-cart-btn { padding: 7px 12px; border-radius: 4px; border: none; background: var(--gov-gold); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .add-cart-btn:hover { background: var(--gov-gold-hover); }
+
+        .about-card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
+        .about-video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #061224; border-radius: 4px; overflow: hidden; border: 2px solid var(--gov-navy); margin-bottom: 12px; }
+        .about-video-box video, .about-video-box canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .about-video-box canvas { display: none; }
+        .video-sound-overlay {
+            position: absolute; top: 12px; right: 12px; z-index: 5;
+            padding: 8px 13px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(6, 18, 36, 0.86); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+        }
+        .video-sound-overlay:hover { background: var(--gov-gold); border-color: var(--gov-gold); }
+        #aboutCaption {
+            background: var(--gov-navy); color: #F8FAFC; border-left: 4px solid var(--gov-gold);
+            padding: 12px 14px; border-radius: 4px; font-size: 13.5px; line-height: 1.55; margin-bottom: 12px;
+        }
+        .about-media-toolbar {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+            background: var(--bg); border: 1px solid var(--line); padding: 10px 14px; border-radius: 4px; margin-bottom: 16px;
+        }
+        .about-media-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .media-btn { padding: 7px 12px; border-radius: 4px; border: 1px solid var(--gov-navy); background: #fff; color: var(--gov-navy); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+        .media-btn.gold { background: var(--gov-gold); border-color: var(--gov-gold); color: #fff; }
+        .media-btn.gold:hover { background: var(--gov-gold-hover); }
+        .media-btn.muted-state { background: #374151; border-color: #374151; color: #fff; }
+        .audio-status { font-size: 12px; color: var(--muted); font-weight: 600; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+        .about-grid img { width: 100%; height: 160px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+        .stat { background: var(--bg); border-top: 3px solid var(--gov-navy); padding: 14px; text-align: center; }
+        .stat strong { display: block; font-size: 18px; color: var(--gov-navy); }
+        .stat span { font-size: 12px; color: var(--muted); }
+        .about-p { font-size: 14.5px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+
+        .contact-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .contact-card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
+        .office-box { background: var(--bg); border-left: 4px solid var(--gov-navy); padding: 18px; font-size: 14.5px; line-height: 1.95; color: var(--ink); }
+        .submit-gov { width: 100%; padding: 12px; border: none; border-radius: 4px; background: var(--gov-gold); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+        .submit-gov:hover { background: var(--gov-gold-hover); }
+
+        .checkout-layout { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 18px; align-items: start; }
+        .checkout-card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
+        .checkout-card h3 { color: var(--gov-navy); font-size: 18px; margin-bottom: 14px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+        .form-field.full { grid-column: 1 / -1; }
+        .form-field label { font-size: 12.5px; font-weight: 700; color: var(--gov-navy); }
+        .form-field input, .form-field select, .form-field textarea {
+            padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px;
+            font-size: 13.5px; color: var(--ink); background: #fff;
+        }
+        .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+            outline: none; border-color: var(--gov-navy);
+        }
+        .summary-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+        .summary-item { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+        .summary-total { display: flex; justify-content: space-between; align-items: center; font-size: 16px; padding-top: 6px; margin-bottom: 16px; }
+        .summary-total strong { font-size: 22px; color: var(--gov-navy); }
+        .order-success-box {
+            display: none; background: #F0FDF4; border: 1px solid #86EFAC; border-left: 4px solid var(--ok);
+            padding: 18px; border-radius: 4px; color: #14532D; margin-bottom: 16px; line-height: 1.65; font-size: 14px;
+        }
+        .order-success-box.show { display: block; }
+
+        .cart-overlay { position: fixed; inset: 0; background: rgba(6,18,36,0.65); z-index: 1500; display: none; justify-content: flex-end; }
+        .cart-overlay.open { display: flex; }
+        .cart-drawer { width: 100%; max-width: 420px; height: 100%; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; border-left: 4px solid var(--gov-gold); }
+        .cart-head { background: var(--gov-navy); color: #fff; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .cart-close { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; width: 32px; height: 32px; border-radius: 4px; cursor: pointer; font-size: 18px; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+        .cart-empty { text-align: center; color: var(--muted); padding: 40px 16px; font-size: 14px; line-height: 1.6; }
+        .cart-row { border: 1px solid var(--line); border-radius: 4px; padding: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+        .cart-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .cart-row-title { font-weight: 700; font-size: 14px; color: var(--gov-navy); }
+        .cart-row-sub { font-size: 12px; color: var(--muted); }
+        .cart-row-bottom { display: flex; justify-content: space-between; align-items: center; }
+        .qty-ctrl { display: inline-flex; align-items: center; border: 1px solid var(--line); background: #fff; border-radius: 4px; overflow: hidden; }
+        .qty-ctrl button { width: 28px; height: 28px; border: none; background: #fff; font-weight: 800; cursor: pointer; color: var(--gov-navy); }
+        .qty-ctrl span { padding: 0 10px; font-size: 13px; font-weight: 700; }
+        .remove-btn { background: none; border: none; color: var(--danger); font-size: 12px; font-weight: 700; cursor: pointer; }
+        .cart-foot { border-top: 1px solid var(--line); padding: 16px 20px; background: #fff; }
+        .cart-total-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 16px; }
+        .cart-total-line strong { font-size: 20px; color: var(--gov-navy); }
+        .cart-foot-btns { display: flex; flex-direction: column; gap: 8px; }
+        .clear-cart-btn { width: 100%; padding: 9px; background: #fff; border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 700; border-radius: 4px; cursor: pointer; }
+
+        .toast {
+            position: fixed; bottom: 22px; right: 22px; background: var(--gov-navy); color: #fff;
+            border-left: 4px solid var(--gov-gold); padding: 12px 16px; border-radius: 4px;
+            font-size: 13px; font-weight: 600; z-index: 2500; opacity: 0; transform: translateY(12px);
+            pointer-events: none; transition: all 0.2s ease;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-card { background: #fff; color: var(--ink); max-width: 520px; width: 100%; border-radius: 4px; overflow: hidden; border-top: 4px solid var(--gov-gold); }
+        .modal-card img { width: 100%; height: 210px; object-fit: cover; }
+        .modal-body { padding: 16px; }
+
+        @media (max-width: 880px) { .products-grid, .contact-layout, .checkout-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 720px) { .site-header { padding: 0 12px; } .brand-sub { display: none; } .about-grid, .stats, .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="official-bar">
+        <span>KEKO AHMET İNŞAAT MALZEMELERİ</span>
+        <span>•</span>
+        <strong>Resmî Yapı & Tedarik Kataloğu</strong>
+    </div>
+
+    <header class="site-header">
+        <div class="brand" onclick="navigateTo('home')">
+            <div class="seal">KA</div>
+            <div>
+                <div class="brand-title brand-serif">Keko Ahmet İnşaat Malzemeleri</div>
+                <div class="brand-sub">Toptan & Perakende Yapı Market</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button type="button" class="h-btn active-nav" id="nav-home" onclick="navigateTo('home')">Ana Sayfa</button>
+            <button type="button" class="h-btn" id="nav-products" onclick="navigateTo('products')">Ürünler</button>
+            <button type="button" class="h-btn" id="nav-about" onclick="navigateTo('about')">Hakkımızda</button>
+            <button type="button" class="h-btn" id="nav-contact" onclick="navigateTo('contact')">İletişim</button>
+            <button type="button" class="h-btn" onclick="openCart()">🛒 Sepet <span class="cart-badge" id="cartCount">0</span></button>
+            <button type="button" class="h-btn gold" id="headerSoundBtn" onclick="toggleVideoSound()">🔊 Ses Açık</button>
+        </div>
+    </header>
+
+    <section id="page-home">
+        <div class="hero-video-stage">
+            <video id="bgVideo" autoplay muted loop playsinline>
+                <source src="video_1.mp4" type="video/mp4">
+            </video>
+            <canvas id="bgCanvas" width="1280" height="720"></canvas>
+        </div>
+        <div class="hero-scrim"></div>
+        <div class="hero-layout">
+            <div class="hero-main-box">
+                <div class="hero-kicker">Kurumsal Tanıtım Yayını</div>
+                <h1>Temelden Çatıya Güçlü Tedarik, Şeffaf Fiyatlar</h1>
+                <p>Çimento, nervürlü inşaat demiri, bims blok, dış cephe mantolama ve hırdavat ürünlerini sepetinize ekleyerek sipariş listenizi hazırlayın.</p>
+                <div class="hero-cta-row">
+                    <button type="button" class="h-btn gold" onclick="navigateTo('products')">Ürünler Sayfasına Git</button>
+                    <button type="button" class="h-btn" onclick="navigateTo('about')">Hakkımızda Videosu</button>
+                    <button type="button" class="h-btn" onclick="openCart()">🛒 Sepeti Görüntüle</button>
+                    <label class="h-btn" style="cursor:pointer;">
+                        📁 MP4 Seç
+                        <input type="file" accept="video/mp4" hidden onchange="pickVideo(this)">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="page-view" id="page-products">
+        <div class="page-container">
+            <div class="page-top-bar">
+                <div><small>Katalog Sayfası</small><h2>Ürünler ve Güncel Fiyatlar</h2></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="add-cart-btn" style="padding:9px 14px;font-size:13px;" onclick="openCart()">🛒 Sepete Git (<span id="cartCountInline">0</span>)</button>
+                    <button type="button" class="back-btn" onclick="navigateTo('home')">← Ana Sayfaya Dön</button>
+                </div>
+            </div>
+            <div class="filters">
+                <button type="button" class="f-btn active" data-filter="all" onclick="filterCatalog('all', this)">Tümü</button>
+                <button type="button" class="f-btn" data-filter="kaba" onclick="filterCatalog('kaba', this)">Kaba İnşaat</button>
+                <button type="button" class="f-btn" data-filter="boya" onclick="filterCatalog('boya', this)">Boya & Yalıtım</button>
+                <button type="button" class="f-btn" data-filter="hirdavat" onclick="filterCatalog('hirdavat', this)">Hırdavat</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </main>
+
+    <main class="page-view" id="page-about">
+        <div class="page-container">
+            <div class="page-top-bar">
+                <div><small>Kurumsal Profil & Tanıtım Filmi</small><h2>Hakkımızda</h2></div>
+                <button type="button" class="back-btn" onclick="navigateTo('home')">← Ana Sayfaya Dön</button>
+            </div>
+            <div class="about-card">
+                <div class="about-video-box">
+                    <button type="button" class="video-sound-overlay" id="overlaySoundBtn" onclick="toggleVideoSound()">🔊 Ses Açık</button>
+                    <video id="aboutVideo" controls playsinline preload="metadata">
+                        <source src="video_1.mp4" type="video/mp4">
+                    </video>
+                    <canvas id="aboutCanvas" width="1280" height="720"></canvas>
+                </div>
+                <div id="aboutCaption">
+                    <strong>14 sn Özet:</strong> Keko Ahmet İnşaat Malzemeleri; TSE belgeli çimento, demir, bims, boya ve yalıtımı aynı gün şantiyenize ulaştırır.
+                </div>
+                <div class="about-media-toolbar">
+                    <div class="about-media-btns">
+                        <button type="button" class="media-btn gold" onclick="playAboutVideoWithAudio()">▶ 14 sn Video Başlat</button>
+                        <button type="button" class="media-btn" id="toolbarSoundBtn" onclick="toggleVideoSound()">🔊 Ses Açık</button>
+                        <label class="media-btn" style="cursor:pointer;">
+                            📁 MP4 Seç
+                            <input type="file" accept="video/mp4" hidden onchange="pickVideo(this)">
+                        </label>
+                    </div>
+                    <span class="audio-status" id="aboutMediaStatus">Süre: 00 / 14 sn • Ses Açık</span>
+                </div>
+                <div class="about-grid">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Depo">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Şantiye">
+                </div>
+                <h3 style="color:var(--gov-navy);margin-bottom:8px;">Keko Ahmet İnşaat Malzemeleri</h3>
+                <p class="about-p">Çimento, nervürlü demir, bims, boya, ısı yalıtımı ve hırdavat kalemlerinde TSE standartlarına uygun tedarik sağlıyoruz.</p>
+                <div class="stats">
+                    <div class="stat"><strong>1.500+</strong><span>Stok Kalemi</span></div>
+                    <div class="stat"><strong>Aynı Gün</strong><span>Sevkiyat</span></div>
+                    <div class="stat"><strong>%100</strong><span>TSE Uyum</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main class="page-view" id="page-contact">
+        <div class="page-container">
+            <div class="page-top-bar">
+                <div><small>Kurumsal İletişim</small><h2>İletişim Bilgileri</h2></div>
+                <button type="button" class="back-btn" onclick="navigateTo('home')">← Ana Sayfaya Dön</button>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-card">
+                    <h3 style="color:var(--gov-navy);margin-bottom:12px;">Merkez ve Depo Adresi</h3>
+                    <div class="office-box">
+                        <strong>Adres:</strong> Sanayi Mah. Yapıcılar Cad. No: 18<br>
+                        <strong>Telefon / WhatsApp:</strong> 0532 555 44 33<br>
+                        <strong>E-Posta:</strong> siparis@kekoahmetinsaat.com<br>
+                        <strong>Mesai:</strong> Pazartesi – Cumartesi, 07:30 – 18:30
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <h3 style="color:var(--gov-navy);margin-bottom:12px;">Sevkiyat ve Destek</h3>
+                    <div class="office-box">
+                        <strong>Vinçli & Damperli Sevkiyat:</strong> Aynı gün saha teslimi<br>
+                        <strong>Ödeme İşlemleri:</strong> Sepet üzerinden ödeme sayfasına geçebilirsiniz
+                    </div>
+                    <div style="margin-top:14px;">
+                        <button type="button" class="submit-gov" onclick="openCheckoutPage()">💳 Ödeme Sayfasına Git</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main class="page-view" id="page-checkout">
+        <div class="page-container">
+            <div class="page-top-bar">
+                <div><small>Sipariş Tamamlama</small><h2>Ödeme Sayfası</h2></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="back-btn" onclick="navigateTo('products')">← Ürünlere Dön</button>
+                    <button type="button" class="back-btn" onclick="openCart()">🛒 Sepeti Aç</button>
+                </div>
+            </div>
+
+            <div class="order-success-box" id="orderSuccessBox"></div>
+
+            <div class="checkout-layout">
+                <form class="checkout-card" id="checkoutForm" onsubmit="submitCheckout(event)">
+                    <h3>Teslimat ve Ödeme Bilgileri</h3>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="buyerName">Ad Soyad / Firma Adı *</label>
+                            <input id="buyerName" type="text" required placeholder="Örn: Yılmaz Yapı Ltd.">
+                        </div>
+                        <div class="form-field">
+                            <label for="buyerPhone">Telefon *</label>
+                            <input id="buyerPhone" type="tel" required placeholder="05XX XXX XX XX">
+                        </div>
+                        <div class="form-field">
+                            <label for="deliveryType">Sevkiyat Türü</label>
+                            <select id="deliveryType">
+                                <option value="Vinçli Kamyon (Şantiye Teslim)">Vinçli Kamyon (Şantiye Teslim)</option>
+                                <option value="Damperli Araç (Kaba Malzeme)">Damperli Araç (Kaba Malzeme)</option>
+                                <option value="Depodan Teslim Alım">Depodan Teslim Alım</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="paymentMethod">Ödeme Yöntemi</label>
+                            <select id="paymentMethod">
+                                <option value="Havale / EFT">Havale / EFT</option>
+                                <option value="Kapıda / Sahada Ödeme">Kapıda / Sahada Ödeme</option>
+                                <option value="Kurumsal Cari Hesap">Kurumsal Cari Hesap</option>
+                            </select>
+                        </div>
+                        <div class="form-field full">
+                            <label for="deliveryAddress">Şantiye / Teslimat Adresi *</label>
+                            <textarea id="deliveryAddress" rows="3" required placeholder="Mahalle, cadde, ada/parsel veya şantiye açık adresi"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-gov">✓ Siparişi Onayla ve Ödemeye Geç</button>
+                </form>
+
+                <div class="checkout-card">
+                    <h3>Sepet Özeti</h3>
+                    <div class="summary-list" id="checkoutSummaryList"></div>
+                    <div class="summary-total">
+                        <span>Genel Toplam:</span>
+                        <strong id="checkoutTotal">0,00 ₺</strong>
+                    </div>
+                    <div class="office-box" style="font-size:13px;line-height:1.7;">
+                        <strong>IBAN / Hesap Bilgisi:</strong> Sipariş onayından sonra satış ekibi tarafından teyit edilir.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-bg" id="modalBg" onclick="if(event.target.id==='modalBg')closeModal()">
+        <div class="modal-card">
+            <img id="mImg" src="" alt="Ürün">
+            <div class="modal-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <small id="mCode" style="color:var(--muted);font-weight:700;"></small>
+                    <button type="button" onclick="closeModal()" style="border:1px solid var(--line);background:#fff;width:28px;height:28px;border-radius:4px;cursor:pointer;">×</button>
+                </div>
+                <h3 id="mTitle" style="color:var(--gov-navy);margin:6px 0;"></h3>
+                <p id="mDesc" style="font-size:13.5px;color:var(--muted);margin-bottom:12px;"></p>
+                <div style="font-size:20px;font-weight:800;color:var(--gov-gold);margin-bottom:12px;">
+                    <span id="mPrice"></span> <small id="mUnit" style="font-size:12px;color:var(--muted);"></small>
+                </div>
+                <button type="button" class="submit-gov" onclick="addModalProductToCart()">🛒 Sepete Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="if(event.target.id==='cartOverlay')closeCart()">
+        <aside class="cart-drawer">
+            <div class="cart-head">
+                <h3>Malzeme Sepeti</h3>
+                <button type="button" class="cart-close" onclick="closeCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-foot">
+                <div class="cart-total-line"><span>Tahmini Toplam:</span><strong id="cartTotal">0,00 ₺</strong></div>
+                <div class="cart-foot-btns">
+                    <button type="button" class="submit-gov" onclick="openCheckoutPage()">💳 Ödeme Sayfasına Geç</button>
+                    <button type="button" class="clear-cart-btn" onclick="clearCart()">Sepeti Temizle</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="toast" id="toastMsg">Ürün sepete eklendi.</div>
+
+    <script>
+        var PRODUCTS = [
+            { id: "KA-CMT-01", cat: "kaba", catLabel: "Kaba İnşaat", title: "Portland Çimento 50 Kg", price: 245, unit: "50 Kg Torba", desc: "Betonarme, şap ve genel sıva işlerinde yüksek mukavemetli gri çimento.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" },
+            { id: "KA-DMR-12", cat: "kaba", catLabel: "Kaba İnşaat", title: "Nervürlü İnşaat Demiri", price: 24800, unit: "Ton", desc: "8mm - 32mm arası TSE standartlarına uygun nervürlü inşaat çeliği.", img: "https://images.unsplash.com/photo-1535732759880-bbd5c7265e3f?auto=format&fit=crop&w=800&q=80" },
+            { id: "KA-BMS-20", cat: "kaba", catLabel: "Kaba İnşaat", title: "Geçmeli Bims Blok (20'lik)", price: 28.5, unit: "Adet", desc: "Isı ve ses yalıtımlı 19x39x20 cm hafif duvar bloğu.", img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" },
+            { id: "KA-BYA-15", cat: "boya", catLabel: "Boya & Yalıtım", title: "Silikonlu İç Cephe Boyası 15 Lt", price: 1650, unit: "15 Lt Kova", desc: "Silinebilir, yüksek kapatıcılıklı su bazlı iç cephe duvar boyası.", img: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80" },
+            { id: "KA-YLT-05", cat: "boya", catLabel: "Boya & Yalıtım", title: "5 cm Mantolama Levhası", price: 520, unit: "Paket (6 m²)", desc: "Dış cephe ısı yalıtımı için karbonlu EPS/XPS levha paketi.", img: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80" },
+            { id: "KA-HRD-09", cat: "hirdavat", catLabel: "Hırdavat", title: "Şantiye Tipi El Arabası", price: 1890, unit: "Adet", desc: "Patlamaz dolgu tekerlekli, kalın sac tekneli ağır hizmet modeli.", img: "https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        var SPEECH_DURATION_SEC = 14;
+        var SHORT_COMPANY_SPEECH =
+            "Keko Ahmet İnşaat Malzemeleri; TSE belgeli çimento, demir, bims, boya ve yalıtımı aynı gün şantiyenize ulaştırır.";
+
+        var cart = [];
+        var activeModalProduct = null;
+        var isSoundOn = true;
+        var isSpeaking = false;
+        var speechTimer = null;
+        var speechElapsed = 0;
+        var toastTimer = null;
+        var audioCtx = null;
+        var masterGain = null;
+
+        function formatTRY(n) {
+            return n.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₺";
+        }
+
+        function showToast(msg) {
+            var el = document.getElementById("toastMsg");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+        }
+
+        function navigateTo(page) {
+            var pages = ["home", "products", "about", "contact", "checkout"];
+            if (pages.indexOf(page) === -1) page = "home";
+            pages.forEach(function (p) {
+                var nav = document.getElementById("nav-" + p);
+                if (nav) nav.classList.toggle("active-nav", p === page);
+                if (p === "home") {
+                    document.getElementById("page-home").style.display = (page === "home") ? "block" : "none";
+                } else {
+                    var view = document.getElementById("page-" + p);
+                    if (view) {
+                        view.classList.toggle("active", p === page);
+                        if (p === page) view.scrollTop = 0;
+                    }
+                }
+            });
+            if (page === "checkout") renderCheckoutSummary();
+        }
+
+        function renderProducts(cat) {
+            var grid = document.getElementById("productsGrid");
+            var list = PRODUCTS.filter(function (p) { return cat === "all" || p.cat === cat; });
+            grid.innerHTML = list.map(function (p) {
+                return '<div class="item-row">' +
+                    '<img src="' + p.img + '" alt="' + p.title + '">' +
+                    '<div><span class="item-cat">' + p.catLabel + '</span>' +
+                    '<a href="#" class="item-link" onclick="openDetail(event,\'' + p.id + '\')">' + p.title + '</a>' +
+                    '<p class="item-desc">' + p.desc + '</p>' +
+                    '<div class="item-foot"><span class="price">' + formatTRY(p.price) + ' <small>/ ' + p.unit + '</small></span>' +
+                    '<div class="card-actions"><button type="button" class="link-btn" onclick="openDetail(event,\'' + p.id + '\')">İncele</button>' +
+                    '<button type="button" class="add-cart-btn" onclick="addToCart(\'' + p.id + '\')">+ Sepete Ekle</button></div></div></div></div>';
+            }).join("");
+        }
+
+        function filterCatalog(cat, btn) {
+            document.querySelectorAll(".f-btn").forEach(function (b) { b.classList.remove("active"); });
+            if (btn) btn.classList.add("active");
+            renderProducts(cat);
+        }
+
+        function addToCart(id) {
+            var prod = PRODUCTS.find(function (p) { return p.id === id; });
+            if (!prod) return;
+            var item = cart.find(function (c) { return c.id === id; });
+            if (item) item.qty += 1;
+            else cart.push({ id: prod.id, title: prod.title, price: prod.price, unit: prod.unit, qty: 1 });
+            updateCartUI();
+            showToast("✓ " + prod.title + " sepete eklendi");
+        }
+
+        function changeQty(id, d) {
+            var idx = cart.findIndex(function (c) { return c.id === id; });
+            if (idx === -1) return;
+            cart[idx].qty += d;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(function (c) { return c.id !== id; });
+            updateCartUI();
+        }
+
+        function clearCart() { cart = []; updateCartUI(); }
+
+        function updateCartUI() {
+            var qty = 0, total = 0;
+            cart.forEach(function (i) { qty += i.qty; total += i.price * i.qty; });
+            document.getElementById("cartCount").textContent = qty;
+            document.getElementById("cartCountInline").textContent = qty;
+            document.getElementById("cartTotal").textContent = formatTRY(total);
+            var box = document.getElementById("cartItems");
+            if (!cart.length) {
+                box.innerHTML = '<div class="cart-empty">Sepetiniz boş.</div>';
+            } else {
+                box.innerHTML = cart.map(function (i) {
+                    return '<div class="cart-row"><div class="cart-row-top"><div><div class="cart-row-title">' + i.title + '</div><div class="cart-row-sub">' + formatTRY(i.price) + ' / ' + i.unit + '</div></div>' +
+                        '<button type="button" class="remove-btn" onclick="removeFromCart(\'' + i.id + '\')">Kaldır</button></div>' +
+                        '<div class="cart-row-bottom"><div class="qty-ctrl"><button type="button" onclick="changeQty(\'' + i.id + '\',-1)">−</button><span>' + i.qty + '</span><button type="button" onclick="changeQty(\'' + i.id + '\',1)">+</button></div>' +
+                        '<strong>' + formatTRY(i.price * i.qty) + '</strong></div></div>';
+                }).join("");
+            }
+            renderCheckoutSummary();
+        }
+
+        function openCart() { document.getElementById("cartOverlay").classList.add("open"); }
+        function closeCart() { document.getElementById("cartOverlay").classList.remove("open"); }
+
+        function openCheckoutPage() {
+            if (!cart.length) {
+                showToast("Ödeme sayfasına geçmek için sepete ürün ekleyin.");
+                return;
+            }
+            closeCart();
+            document.getElementById("orderSuccessBox").classList.remove("show");
+            navigateTo("checkout");
+        }
+
+        function renderCheckoutSummary() {
+            var listEl = document.getElementById("checkoutSummaryList");
+            var totalEl = document.getElementById("checkoutTotal");
+            if (!listEl || !totalEl) return;
+            var total = 0;
+            if (!cart.length) {
+                listEl.innerHTML = '<div class="cart-empty" style="padding:18px 8px;">Sepetiniz boş. Ürünler sayfasından malzeme ekleyebilirsiniz.</div>';
+                totalEl.textContent = formatTRY(0);
+                return;
+            }
+            listEl.innerHTML = cart.map(function (i) {
+                var lineTotal = i.price * i.qty;
+                total += lineTotal;
+                return '<div class="summary-item"><div><strong>' + i.title + '</strong><br><small style="color:var(--muted);">' + i.qty + ' ' + i.unit + '</small></div><strong>' + formatTRY(lineTotal) + '</strong></div>';
+            }).join("");
+            totalEl.textContent = formatTRY(total);
+        }
+
+        function submitCheckout(e) {
+            e.preventDefault();
+            if (!cart.length) {
+                showToast("Sepet boş.");
+                return;
+            }
+            var total = 0;
+            cart.forEach(function (i) { total += i.price * i.qty; });
+            var orderNo = "KA-" + String(Date.now()).slice(-6);
+            var buyer = document.getElementById("buyerName").value.trim();
+            var payment = document.getElementById("paymentMethod").value;
+            var delivery = document.getElementById("deliveryType").value;
+
+            var box = document.getElementById("orderSuccessBox");
+            box.innerHTML =
+                "<strong>Siparişiniz Alındı (No: " + orderNo + ")</strong><br>" +
+                "Sayın <strong>" + buyer + "</strong>, <strong>" + formatTRY(total) + "</strong> tutarındaki siparişiniz için " +
+                "<strong>" + payment + "</strong> ve <strong>" + delivery + "</strong> kaydı oluşturuldu.";
+            box.classList.add("show");
+
+            clearCart();
+            document.getElementById("checkoutForm").reset();
+            showToast("✓ Ödeme / sipariş kaydı oluşturuldu: " + orderNo);
+        }
+
+        function openDetail(e, id) {
+            if (e) e.preventDefault();
+            var p = PRODUCTS.find(function (x) { return x.id === id; });
+            if (!p) return;
+            activeModalProduct = p;
+            document.getElementById("mCode").textContent = "Stok Kodu: " + p.id;
+            document.getElementById("mTitle").textContent = p.title;
+            document.getElementById("mDesc").textContent = p.desc;
+            document.getElementById("mPrice").textContent = formatTRY(p.price);
+            document.getElementById("mUnit").textContent = "/ " + p.unit;
+            document.getElementById("mImg").src = p.img;
+            document.getElementById("modalBg").style.display = "flex";
+        }
+
+        function closeModal() { document.getElementById("modalBg").style.display = "none"; }
+        function addModalProductToCart() { if (activeModalProduct) { addToCart(activeModalProduct.id); closeModal(); } }
+
+        function startCanvasPair(vidId, cvsId) {
+            var vid = document.getElementById(vidId);
+            var cvs = document.getElementById(cvsId);
+            if (!vid || !cvs) return;
+            vid.style.display = "none";
+            cvs.style.display = "block";
+            var ctx = cvs.getContext("2d");
+            var t = 0;
+            setInterval(function () {
+                ctx.fillStyle = "#061224";
+                ctx.fillRect(0, 0, cvs.width, cvs.height);
+                ctx.fillStyle = "#C26D1F";
+                ctx.fillRect(0, 0, cvs.width, 10);
+                ctx.fillRect((t * 6) % (cvs.width + 360) - 360, 620, 340, 14);
+                ctx.fillStyle = "#FFFFFF";
+                ctx.font = "bold 44px Georgia, serif";
+                ctx.textAlign = "center";
+                ctx.fillText("KEKO AHMET İNŞAAT MALZEMELERİ", cvs.width / 2, 240);
+                ctx.fillStyle = "#FDBA74";
+                ctx.font = "bold 24px sans-serif";
+                ctx.fillText("14 sn Kısa Tanıtım • TSE Uyumlu Tedarik", cvs.width / 2, 295);
+                ctx.fillStyle = "#E2E8F0";
+                ctx.font = "22px sans-serif";
+                ctx.fillText(SHORT_COMPANY_SPEECH, cvs.width / 2, 390);
+                t++;
+            }, 30);
+        }
+
+        function ensureAudioContext() {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) {
+                audioCtx = new Ctx();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = isSoundOn ? 1 : 0;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume().catch(function () {});
+            }
+            return audioCtx;
+        }
+
+        function playCorporateTone() {
+            if (!isSoundOn) return;
+            var ctx = ensureAudioContext();
+            if (!ctx || !masterGain) return;
+
+            var now = ctx.currentTime;
+            [440, 554.37, 659.25].forEach(function (freq, idx) {
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.12 + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.45);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now + idx * 0.12);
+                osc.stop(now + idx * 0.12 + 0.48);
+            });
+        }
+
+        function syncVideoMuteState() {
+            var aboutVid = document.getElementById("aboutVideo");
+            var bgVid = document.getElementById("bgVideo");
+            if (aboutVid) {
+                aboutVid.muted = !isSoundOn;
+                if (isSoundOn && aboutVid.volume === 0) aboutVid.volume = 1;
+            }
+            if (bgVid) {
+                bgVid.muted = true;
+            }
+            if (masterGain && audioCtx) {
+                masterGain.gain.setTargetAtTime(isSoundOn ? 1 : 0, audioCtx.currentTime, 0.02);
+            }
+        }
+
+        function pickVideo(input) {
+            if (!input.files || !input.files[0]) return;
+            var url = URL.createObjectURL(input.files[0]);
+            ["bgVideo", "aboutVideo"].forEach(function (id) {
+                var v = document.getElementById(id);
+                if (!v) return;
+                v.style.display = "block";
+                v.src = url;
+                v.muted = (id === "bgVideo") ? true : !isSoundOn;
+                v.load();
+                v.play().catch(function () {});
+            });
+            document.getElementById("bgCanvas").style.display = "none";
+            document.getElementById("aboutCanvas").style.display = "none";
+            updateSoundButtons();
+        }
+
+        function updateSoundButtons() {
+            var label = isSoundOn ? "🔊 Ses Açık" : "🔇 Ses Kapalı";
+            ["headerSoundBtn", "overlaySoundBtn", "toolbarSoundBtn"].forEach(function (id) {
+                var btn = document.getElementById(id);
+                if (!btn) return;
+                btn.textContent = label;
+                btn.classList.toggle("muted-state", !isSoundOn);
+            });
+            var sec = speechElapsed < 10 ? "0" + speechElapsed : String(speechElapsed);
+            var status = document.getElementById("aboutMediaStatus");
+            if (status) status.textContent = "Süre: " + sec + " / 14 sn • " + (isSoundOn ? "Ses Açık" : "Ses Kapalı");
+        }
+
+        function stopSpeechOnly() {
+            clearInterval(speechTimer);
+            speechTimer = null;
+            isSpeaking = false;
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        }
+
+        function speakRemaining14s() {
+            if (!isSoundOn || !("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(SHORT_COMPANY_SPEECH);
+            u.lang = "tr-TR";
+            u.rate = 0.85;
+            window.speechSynthesis.speak(u);
+        }
+
+        function start14sSpeech() {
+            stopSpeechOnly();
+            speechElapsed = 0;
+            isSpeaking = true;
+            updateSoundButtons();
+
+            speechTimer = setInterval(function () {
+                speechElapsed += 1;
+                updateSoundButtons();
+                if (speechElapsed >= SPEECH_DURATION_SEC) {
+                    stopSpeechOnly();
+                    speechElapsed = 0;
+                    updateSoundButtons();
+                }
+            }, 1000);
+
+            if (isSoundOn && "speechSynthesis" in window) {
+                setTimeout(function () {
+                    if (!isSpeaking || !isSoundOn) return;
+                    speakRemaining14s();
+                }, 60);
+            }
+        }
+
+        function toggleVideoSound() {
+            isSoundOn = !isSoundOn;
+            syncVideoMuteState();
+
+            if (!isSoundOn) {
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                showToast("🔇 Ses kapatıldı");
+            } else {
+                playCorporateTone();
+                if (isSpeaking) speakRemaining14s();
+                showToast("🔊 Ses açıldı");
+            }
+            updateSoundButtons();
+        }
+
+        function playAboutVideoWithAudio() {
+            var v = document.getElementById("aboutVideo");
+            syncVideoMuteState();
+            if (v && v.style.display !== "none") {
+                v.currentTime = 0;
+                v.play().catch(function () {});
+            }
+            playCorporateTone();
+            start14sSpeech();
+        }
+
+        renderProducts("all");
+        var aboutVidEl = document.getElementById("aboutVideo");
+        if (aboutVidEl) {
+            aboutVidEl.addEventListener("volumechange", function () {
+                var nextSoundState = !(aboutVidEl.muted || aboutVidEl.volume === 0);
+                if (nextSoundState !== isSoundOn) {
+                    isSoundOn = nextSoundState;
+                    if (!isSoundOn && "speechSynthesis" in window) {
+                        window.speechSynthesis.cancel();
+                    }
+                    syncVideoMuteState();
+                    updateSoundButtons();
+                }
+            });
+        }
+        updateCartUI();
+        syncVideoMuteState();
+        updateSoundButtons();
+        navigateTo("home");
+        setTimeout(function () {
+            var bgVid = document.getElementById("bgVideo");
+            var aboutVid = document.getElementById("aboutVideo");
+            if (bgVid && bgVid.readyState === 0) startCanvasPair("bgVideo", "bgCanvas");
+            if (aboutVid && aboutVid.readyState === 0) startCanvasPair("aboutVideo", "aboutCanvas");
+        }, 1200);
+    </script>
+</body>
+</html>
